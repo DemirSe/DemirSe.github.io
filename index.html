@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3. Düzey Dijital Uçurum İhtiyaç Rehberi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* A4 Yazdırma / PDF Olarak Kaydetme Kuralları */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm 11mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 9pt !important;
+                line-height: 1.35 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .tab-panel {
+                display: block !important;
+                margin-bottom: 12px !important;
+            }
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin-bottom: 8px !important;
+                padding: 10px 12px !important;
+            }
+            .print-header-box {
+                background: #f8fafc !important;
+                color: #0f172a !important;
+                border: 1.5px solid #1e293b !important;
+            }
+            .print-header-box h2,
+            .print-header-box p,
+            .print-header-box div,
+            .print-header-box span {
+                color: #0f172a !important;
+            }
+            .print-grid-3 {
+                display: grid !important;
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 8px !important;
+            }
+            .print-grid-2 {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.22s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Üst Gezinme ve Gizlilik Çubuğu -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white shadow-sm shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+                        3. Düzey Dijital Uçurum İhtiyaç Rehberi
+                    </h1>
+                    <p class="text-xs text-slate-500">Bütünleşik Kaynaklar, Dijital Yeterlik ve Somut Dijital Fayda Tanı Aracı</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Gizlilik Rozeti -->
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] sm:text-xs font-medium">
+                    <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                    <span>Veriler kaydedilmez; yalnızca tarayıcı belleğinde anlık analiz üretir</span>
+                </div>
+
+                <!-- Örnek Öğrenci Verisi Doldur -->
+                <div class="relative inline-block">
+                    <select id="sampleProfileSelect" onchange="fillSampleData(this.value)" aria-label="Örnek Öğrenci Verisi Doldur" class="appearance-none bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold py-2 pl-3 pr-7 rounded-lg border border-indigo-200 cursor-pointer transition focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="">✨ Örnek Öğrenci Verisi Doldur...</option>
+                        <option value="high_cap_low_out">1. Yüksek Erişim / Düşük Somut Çıktı (İmam Hatip)</option>
+                        <option value="cognitive_risk">2. Bilişsel Özerklik & YZ Riski Profili</option>
+                        <option value="out_of_school">3. Okul Dışı Destekle Yükselen Üretken Profil</option>
+                        <option value="multi_disadv">4. Çok Düzeyli Kaynak & Erişim Destek Profili</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-indigo-700">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                </div>
+
+                <button type="button" onclick="resetApplication()" class="text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-2 rounded-lg transition">
+                    Sıfırla
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Özel Bildirim Kutusu -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2.5 text-xs sm:text-sm no-print">
+        <span class="text-emerald-400 font-bold">✓</span>
+        <span id="toastMessage">İşlem tamamlandı.</span>
+    </div>
+
+    <!-- Ana İçerik -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ANKET FORMU BÖLÜMÜ -->
+        <div id="surveyContainer">
+            <!-- Giriş ve İlerleme Kartı -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 mb-6">
+                <div>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-2">
+                        Lise Öğrencileri, Öğretmenler ve Rehberlik Servisleri İçin
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">3. Düzey Dijital Uçurum İhtiyaç Rehberi</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                        Bu araştırma formu; lise öğrencilerinin dijital teknolojileri, yazılım ve yapay zekâ araçlarını kullanım alışkanlıklarını, erişim imkânlarını ve bu araçların sağladığı katkıları incelemek amacıyla hazırlanmıştır. Çalışma gönüllülük esasına dayanır; yanıtlarınız hiçbir sunucuya veya kalıcı depolamaya kaydedilmez, yalnızca anlık ihtiyaç rehberi üretir ve dilerseniz <strong>PDF olarak kaydedebilir veya yazdırabilirsiniz</strong>.
+                    </p>
+                </div>
+
+                <!-- İlerleme Çubuğu -->
+                <div class="mt-5 pt-4 border-t border-slate-100">
+                    <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2">
+                        <span id="stepLabel">Adım 1 / 6: Kişisel, Okul ve Çalışma Bağlamı</span>
+                        <span id="stepPercent" class="text-indigo-600">%17 Tamamlandı</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                        <div id="progressBar" class="bg-gradient-to-r from-indigo-600 to-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 16.66%"></div>
+                    </div>
+                    <div class="grid grid-cols-6 gap-1.5 mt-3">
+                        <button type="button" onclick="goToStep(1)" id="tab-1" class="py-1.5 px-1 text-[11px] sm:text-xs font-semibold rounded-lg bg-indigo-600 text-white truncate transition">1. Bağlam</button>
+                        <button type="button" onclick="goToStep(2)" id="tab-2" class="py-1.5 px-1 text-[11px] sm:text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 truncate transition">2. Olanaklar</button>
+                        <button type="button" onclick="goToStep(3)" id="tab-3" class="py-1.5 px-1 text-[11px] sm:text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 truncate transition">3. Aile & Okul</button>
+                        <button type="button" onclick="goToStep(4)" id="tab-4" class="py-1.5 px-1 text-[11px] sm:text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 truncate transition">4. Yönelim</button>
+                        <button type="button" onclick="goToStep(5)" id="tab-5" class="py-1.5 px-1 text-[11px] sm:text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 truncate transition">5. Fayda</button>
+                        <button type="button" onclick="goToStep(6)" id="tab-6" class="py-1.5 px-1 text-[11px] sm:text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 truncate transition">6. Çıktılar</button>
+                    </div>
+                </div>
+            </div>
+
+            <form id="needsForm" onsubmit="event.preventDefault(); analyzeNeeds();">
+
+                <!-- ADIM 1: KİŞİSEL, OKUL VE ÇALIŞMA BAĞLAMI -->
+                <section id="step-1" class="form-step fade-in bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-6">
+                    <div class="border-b border-slate-100 pb-3.5">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Adım 1: Kişisel, Okul ve Çalışma Bağlamı</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Kişisel ve demografik bilgilerinizi, okul türünüzü, aile/çalışma koşullarınızı ve okul dışı destek kurumlarınızı işaretleyiniz.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Cinsiyet -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Cinsiyet</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="gender" value="K" class="peer sr-only" checked>
+                                    <div class="p-3 text-center rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 font-semibold text-sm transition">K (Kadın)</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="gender" value="E" class="peer sr-only">
+                                    <div class="p-3 text-center rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 font-semibold text-sm transition">E (Erkek)</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Sınıf Düzeyi -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Sınıf Düzeyi</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="grade" value="9. Sınıf" class="peer sr-only">
+                                    <div class="p-3 text-center rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 font-semibold text-xs sm:text-sm transition">9. Sınıf</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="grade" value="10. Sınıf" class="peer sr-only">
+                                    <div class="p-3 text-center rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 font-semibold text-xs sm:text-sm transition">10. Sınıf</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="grade" value="11. Sınıf" class="peer sr-only" checked>
+                                    <div class="p-3 text-center rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 font-semibold text-xs sm:text-sm transition">11. Sınıf</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="grade" value="12. Sınıf" class="peer sr-only">
+                                    <div class="p-3 text-center rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 font-semibold text-xs sm:text-sm transition">12. Sınıf</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Okul Türü -->
+                        <div class="md:col-span-2">
+                            <label for="schoolType" class="block text-sm font-semibold text-slate-700 mb-2">Okul Türü</label>
+                            <select id="schoolType" class="w-full p-3 rounded-xl border border-slate-200 bg-white text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                                <option value="Fen Lisesi">Fen Lisesi</option>
+                                <option value="Sosyal Bilimler Lisesi">Sosyal Bilimler Lisesi</option>
+                                <option value="Anadolu Lisesi" selected>Anadolu Lisesi</option>
+                                <option value="İmam Hatip Lisesi">İmam Hatip Lisesi</option>
+                                <option value="Mesleki Teknik Lise">Mesleki Teknik Lise</option>
+                                <option value="Güzel Sanatlar Lisesi">Güzel Sanatlar Lisesi</option>
+                                <option value="Diğer">Diğer</option>
+                            </select>
+                        </div>
+
+                        <!-- Anne Eğitim Düzeyi -->
+                        <div>
+                            <label for="motherEdu" class="block text-sm font-semibold text-slate-700 mb-2">Anne Eğitim Düzeyi</label>
+                            <select id="motherEdu" class="w-full p-3 rounded-xl border border-slate-200 bg-white text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                                <option value="Okuryazar değil">Okuryazar değil</option>
+                                <option value="İlkokul">İlkokul</option>
+                                <option value="Ortaokul">Ortaokul</option>
+                                <option value="Lise" selected>Lise</option>
+                                <option value="Lisans (Üniversite)">Lisans (Üniversite)</option>
+                                <option value="Lisansüstü (Yüksek Lisans)">Lisansüstü (Yüksek Lisans)</option>
+                                <option value="Doktora">Doktora</option>
+                            </select>
+                        </div>
+
+                        <!-- Baba Eğitim Düzeyi -->
+                        <div>
+                            <label for="fatherEdu" class="block text-sm font-semibold text-slate-700 mb-2">Baba Eğitim Düzeyi</label>
+                            <select id="fatherEdu" class="w-full p-3 rounded-xl border border-slate-200 bg-white text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                                <option value="Okuryazar değil">Okuryazar değil</option>
+                                <option value="İlkokul">İlkokul</option>
+                                <option value="Ortaokul">Ortaokul</option>
+                                <option value="Lise" selected>Lise</option>
+                                <option value="Lisans (Üniversite)">Lisans (Üniversite)</option>
+                                <option value="Lisansüstü (Yüksek Lisans)">Lisansüstü (Yüksek Lisans)</option>
+                                <option value="Doktora">Doktora</option>
+                            </select>
+                        </div>
+
+                        <!-- Ailenin Ekonomik Durumu -->
+                        <div>
+                            <label for="economicStatus" class="block text-sm font-semibold text-slate-700 mb-2">Çevrenizdeki diğer ailelerle kıyasladığınızda ailenizin ekonomik durumunu nasıl tanımlarsınız?</label>
+                            <select id="economicStatus" class="w-full p-3 rounded-xl border border-slate-200 bg-white text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                                <option value="Ortalamanın çok altında">Ortalamanın çok altında</option>
+                                <option value="Ortalamanın altında">Ortalamanın altında</option>
+                                <option value="Orta gelir düzeyinde" selected>Orta gelir düzeyinde</option>
+                                <option value="Ortalamanın üstünde">Ortalamanın üstünde</option>
+                                <option value="Ortalamanın çok üstünde">Ortalamanın çok üstünde</option>
+                            </select>
+                        </div>
+
+                        <!-- Çalışma Koşulları -->
+                        <div>
+                            <label for="studyCondition" class="block text-sm font-semibold text-slate-700 mb-2">Aşağıdakilerden hangisi çalışma koşullarınıza uygundur?</label>
+                            <select id="studyCondition" class="w-full p-3 rounded-xl border border-slate-200 bg-white text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                                <option value="Kendime ait müstakil bir çalışma odam var." selected>Kendime ait müstakil bir çalışma odam var.</option>
+                                <option value="Evde herkesin kullandığı ortak alanları (salon, mutfak vb.) çalışma alanı olarak kullanıyorum.">Evde herkesin kullandığı ortak alanları (salon, mutfak vb.) çalışma alanı olarak kullanıyorum.</option>
+                                <option value="Okul pansiyonunda/yurtta yatılı kaldığım için etüt salonu veya ortak çalışma alanlarını kullanıyorum.">Okul pansiyonunda/yurtta yatılı kaldığım için etüt salonu veya ortak çalışma alanlarını kullanıyorum.</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Okul Dışında Düzenli Yararlanılan Eğitim Kurumları -->
+                    <div class="bg-slate-50/80 p-4 sm:p-5 rounded-xl border border-slate-200">
+                        <label class="block text-sm font-bold text-slate-900 mb-1">Okul dışında düzenli yararlandığınız eğitim kurumları</label>
+                        <p class="text-xs text-slate-500 mb-3">Birden fazla seçenek işaretleyebilirsiniz; düzenli yararlandığınız bir kurum yoksa “Yok” seçeneğini işaretleyiniz.</p>
+                        <div id="externalInstitutionsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+                    </div>
+                </section>
+
+                <!-- ADIM 2: DİJİTAL OLANAKLAR VE ARAÇ/PLATFORM KULLANIM SIKLIĞI -->
+                <section id="step-2" class="form-step hidden fade-in bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-6">
+                    <div class="border-b border-slate-100 pb-3.5">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Adım 2: Dijital Olanaklar ve Araç/Platform Kullanım Sıklığı</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Sahip olduğunuz dijital olanakları, ders/ödev/projeler için kullanabildiklerinizi ve 8 temel araç/platformun kullanım sıklığını işaretleyiniz.</p>
+                    </div>
+
+                    <!-- Sahip Olunan Dijital Olanaklar -->
+                    <div class="bg-slate-50/80 p-4 sm:p-5 rounded-xl border border-slate-200">
+                        <h4 class="text-sm font-bold text-slate-900 mb-1">Aşağıdaki dijital olanaklardan hangilerine sahipsiniz?</h4>
+                        <p class="text-xs text-slate-500 mb-3">Birden fazla seçenek işaretleyebilirsiniz; hiçbirine sahip değilseniz yalnızca “Hiçbiri yok” seçeneğini işaretleyiniz.</p>
+                        <div id="ownedAssetsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+                    </div>
+
+                    <!-- Ders / Ödev / Projeler İçin Kullanılabilen Olanaklar -->
+                    <div class="bg-indigo-50/40 p-4 sm:p-5 rounded-xl border border-indigo-200/80">
+                        <h4 class="text-sm font-bold text-slate-900 mb-1">Sahip olduğunuz bu olanaklardan hangilerini ders, ödev veya projeleriniz için ihtiyaç duyduğunuzda kullanabiliyorsunuz?</h4>
+                        <p class="text-xs text-slate-500 mb-3">Hiçbirini kullanamıyorsanız yalnızca “Hiçbiri” seçeneğini işaretleyiniz.</p>
+                        <div id="usableAssetsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+                    </div>
+
+                    <!-- 8 Araç ve Platform Kullanım Sıklığı -->
+                    <div class="space-y-3">
+                        <div>
+                            <h4 class="text-sm sm:text-base font-bold text-indigo-950 bg-indigo-50/80 px-3.5 py-2 rounded-xl border border-indigo-100">
+                                Akademik çalışmalarınızda, ödevlerinizde, projelerinizde veya kişisel gelişiminizde aşağıdaki dijital araçları veya platformları ne sıklıkla kullanıyorsunuz?
+                            </h4>
+                        </div>
+                        <div id="toolFrequencyContainer" class="space-y-3"></div>
+                    </div>
+                </section>
+
+                <!-- ADIM 3: AİLE KÜLTÜREL SERMAYESİ, EBEVEYN ALIŞKANLIKLARI VE OKUL BAĞLAMI -->
+                <section id="step-3" class="form-step hidden fade-in bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-6">
+                    <div class="border-b border-slate-100 pb-3.5">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Adım 3: Aile Kültürel Sermayesi, Ebeveyn Alışkanlıkları ve Okul Bağlamı</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Ailenizin kültürel iklimini, ebeveynlerinizin dijital alışkanlıklarını ve okulunuzun teknik altyapı ile dijital kültürünü 1–5 ölçeğinde değerlendiriniz.</p>
+                    </div>
+                    <div id="step3Container" class="space-y-6"></div>
+                </section>
+
+                <!-- ADIM 4: DİJİTAL YÖNELİMLER, KULLANIM AMAÇLARI VE DİJİTAL YETERLİLİK / YZ OKURYAZARLIĞI -->
+                <section id="step-4" class="form-step hidden fade-in bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-6">
+                    <div class="border-b border-slate-100 pb-3.5">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Adım 4: Dijital Yönelimler, Kullanım Amaçları ve Dijital Yeterlilik / YZ Okuryazarlığı</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Dijital araçlara yaklaşımınızı, kullanım amaçlarınızı ve yapay zekâ/dijital yeterlilik becerilerinizi 1–5 ölçeğinde işaretleyiniz.</p>
+                    </div>
+                    <div id="step4Container" class="space-y-6"></div>
+                </section>
+
+                <!-- ADIM 5: SOMUT DİJİTAL FAYDA (AKADEMİK, SOSYAL VE KARİYER KAZANIMLARI) -->
+                <section id="step-5" class="form-step hidden fade-in bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-6">
+                    <div class="border-b border-slate-100 pb-3.5">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Adım 5: Somut Dijital Fayda (Akademik, Sosyal ve Kariyer Kazanımları)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Dijital araçların ders, proje, iş birliği, üretim ve kariyer/sosyal kazanımlarınıza katkılarını 1–5 ölçeğinde değerlendiriniz.</p>
+                    </div>
+                    <div id="step5Container" class="space-y-6"></div>
+                </section>
+
+                <!-- ADIM 6: SOMUT DİJİTAL ÇIKTILAR (7 EVET/HAYIR MADDESİ + CANLI DEĞERLENDİRME + GELECEK SORUSU) -->
+                <section id="step-6" class="form-step hidden fade-in bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-6">
+                    <div class="border-b border-slate-100 pb-3.5">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Adım 6: Somut Dijital Çıktılar ve Gelecek Değerlendirmesi</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Lise eğitiminiz süresince dijital araçları kullanımınız sonucunda elde ettiğiniz somut çıktıları işaretleyiniz ve gelecek değerlendirmenizi paylaşınız.</p>
+                    </div>
+
+                    <div class="bg-emerald-50/50 p-4 sm:p-5 rounded-2xl border border-emerald-200">
+                        <h4 class="text-sm sm:text-base font-bold text-slate-900 mb-1">Somut Dijital Çıktılar (7 Madde)</h4>
+                        <p class="text-xs text-slate-600 mb-4">Yaşadığınız veya elde ettiğiniz durumlar için “Evet”, yaşamadığınız veya elde etmediğiniz durumlar için “Hayır” seçeneğini işaretleyiniz.</p>
+                        <div id="concreteOutputsContainer" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- FORM İÇİ CANLI SOMUT ÇIKTILAR DEĞERLENDİRMESİ -->
+                    <div id="liveOutputsEvalBox" class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-5 sm:p-6 shadow-sm border border-indigo-900/40 space-y-3.5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/15 pb-3">
+                            <div>
+                                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-400/20 text-emerald-300 border border-emerald-300/30 mb-1">
+                                    Canlı Dönüşüm Değerlendirmesi • Ragnedda & DiSTO Çerçevesi
+                                </span>
+                                <h4 class="text-sm sm:text-base font-bold text-white">Somut Çıktılar Değerlendirmesi</h4>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="liveOutputTierBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30">
+                                    Başlangıç Düzeyi
+                                </span>
+                                <span id="liveOutputCountPill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/15 text-white">
+                                    0 / 7 Çıktı
+                                </span>
+                            </div>
+                        </div>
+
+                        <p id="liveOutputSummaryText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                            <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-1.5">Gerçekleşen Somut Çıktılarınız</div>
+                                <ul id="liveAchievedList" class="text-xs text-slate-100 space-y-1"></ul>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1.5">Öncelikli Dönüşüm ve Gelişim Adımları</div>
+                                <ul id="liveMissingStepsList" class="text-xs text-slate-100 space-y-1"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formdaki Açık Uçlu Gelecek Değerlendirmesi Sorusu -->
+                    <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
+                        <label for="qualitativeNote" class="block text-sm font-bold text-slate-900 mb-1">
+                            Dijital ve yapay zekâ becerilerinizi geliştirmenin ve bu beceriler aracılığıyla akademik, sosyal veya kariyer alanlarında somut çıktılar üretmenin geleceğiniz açısından değerlendirmesini yapabilir misiniz?
+                        </label>
+                        <p class="text-xs text-slate-500 mb-2.5">
+                            İsteğe bağlıdır; kaydedilmez ve doldurulursa oluşturulan ihtiyaç analizi karnenize eklenir.
+                        </p>
+                        <textarea id="qualitativeNote" rows="3" placeholder="Örn: Ürettiğim yazılımları ve tasarımları portfolyo ve yarışma başvurularına dönüştürmek, ileride hem üniversite/kariyer hedeflerime hem de toplumsal projelere katkı sağlayacaktır..." class="w-full p-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"></textarea>
+                    </div>
+                </section>
+
+                <!-- Alt Gezinme Butonları -->
+                <div class="flex items-center justify-between mt-6 no-print">
+                    <button type="button" id="prevBtn" onclick="changeStep(-1)" class="hidden px-5 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition shadow-sm">
+                        ← Önceki Adım
+                    </button>
+                    <div class="ml-auto flex items-center gap-3">
+                        <button type="button" id="nextBtn" onclick="changeStep(1)" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition shadow-sm">
+                            Sonraki Adım →
+                        </button>
+                        <button type="submit" id="submitBtn" class="hidden px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-700 hover:to-emerald-700 text-white font-bold text-sm transition shadow-md flex items-center gap-2">
+                            <span>İhtiyaç Analizi Karnesini Oluştur</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- SONUÇ VE A4 YAZDIRILABİLİR KARNE EKRANI -->
+        <div id="resultsContainer" class="hidden fade-in space-y-5">
+
+            <!-- Ekran Üstü Kontrol Çubuğu -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+                <button type="button" onclick="backToForm()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition text-center">
+                    ← Forma Dön ve Yanıtları Düzenle
+                </button>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="text-xs text-slate-500 hidden md:inline">Veriler kaydedilmez; PDF için yazdırma penceresinden "PDF olarak kaydet"i seçiniz.</span>
+                    <button type="button" onclick="printReport()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        Raporu Yazdır / PDF Olarak Kaydet
+                    </button>
+                </div>
+            </div>
+
+            <!-- YALNIZCA YAZDIRMADA GÖRÜNEN KURUMSAL KARNE ÜST BAŞLIĞI -->
+            <div class="hidden print-only border-b-2 border-slate-900 pb-3 mb-4">
+                <div class="flex justify-between items-end">
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Bütünleşik Kaynaklar ve Somut Dijital Fayda Çerçevesi</div>
+                        <h1 class="text-lg font-extrabold text-slate-900 mt-0.5">3. Düzey Dijital Uçurum İhtiyaç Analizi ve Yönlendirme Karnesi</h1>
+                    </div>
+                    <div class="text-right text-xs text-slate-600">
+                        <div><strong>Tarih / Saat:</strong> <span id="printDateValue"></span></div>
+                        <div><strong>Gizlilik:</strong> Kişisel veri kaydedilmemiştir</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1. ÖĞRENCİ PROFİL TİPİ VE GENEL DURUM ÖZETİ -->
+            <div class="print-card print-header-box bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 sm:p-7 shadow-md">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                                Tanı Profili
+                            </span>
+                            <span id="resMetaBadge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/10 text-slate-200">
+                                11. Sınıf • Anadolu Lisesi
+                            </span>
+                            <span id="reportDateBadge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/10 text-slate-300 no-print">
+                                —
+                            </span>
+                        </div>
+                        <h2 id="resProfileTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Profil Başlığı</h2>
+                        <p id="resProfileDesc" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-1 gap-2.5 shrink-0">
+                        <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3 text-center">
+                            <div class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">Somut Çıktılar</div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-0.5">
+                                <span id="resOutputCount">0</span><span class="text-base text-slate-400"> / 7</span>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-center">
+                            <div class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">SDF Ortalaması</div>
+                            <div id="resBenefitAvg" class="text-sm sm:text-base font-bold text-white mt-0.5">0.00 / 5.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. BİLİŞSEL ÖZERKLİK VE AKADEMİK DÜRÜSTLÜK RİSK UYARISI -->
+            <div id="cognitiveRiskAlert" class="hidden print-card bg-amber-50 border-l-4 border-amber-500 rounded-2xl p-4 sm:p-5 shadow-sm">
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0 mt-0.5">!</div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-sm font-bold text-amber-950">Bilişsel Özerklik ve Akademik Dürüstlük Uyarısı</h3>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-200/80 text-amber-900">DigComp 3.0 & UNESCO YZ Çerçevesi</span>
+                        </div>
+                        <p id="cognitiveRiskText" class="text-xs sm:text-sm text-amber-900 mt-1 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. ÜÇ DÜZEYLİ DİJİTAL UÇURUM GÖSTERGE KARTLARI -->
+            <div class="print-grid-3 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- 1. Düzey -->
+                <div class="print-card bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">1. Düzey Dijital Uçurum</span>
+                            <span id="level1Badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Güçlü</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">Kültürel Sermaye & Nitelikli Erişim</h3>
+                        <p id="level1Text" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100">
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-slate-500">1. Düzey Erişim & Sermaye</span>
+                            <span id="level1Score" class="text-slate-900">%0</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                            <div id="level1Bar" class="bg-indigo-600 h-2 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Düzey -->
+                <div class="print-card bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">2. Düzey Dijital Uçurum</span>
+                            <span id="level2Badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Gelişime Açık</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">Yönelim, Kullanım & YZ Yeterlik</h3>
+                        <p id="level2Text" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100">
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-slate-500">2. Düzey Yetkinlik Ort.</span>
+                            <span id="level2Score" class="text-slate-900">0.00 / 5.00</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                            <div id="level2Bar" class="bg-emerald-600 h-2 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Düzey -->
+                <div class="print-card bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">3. Düzey Dijital Uçurum</span>
+                            <span id="level3Badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Destek Gerekli</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">Somut Dijital Fayda & Çıktılar</h3>
+                        <p id="level3Text" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100">
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-slate-500">3. Düzey Dönüşüm İndeksi</span>
+                            <span id="level3Score" class="text-slate-900">%0</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                            <div id="level3Bar" class="bg-amber-500 h-2 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EKRAN SEKMELERİ -->
+            <div class="bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm grid grid-cols-2 gap-1.5 no-print">
+                <button type="button" id="resTabBtn-1" onclick="switchResultTab(1)" class="py-2.5 px-3 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-bold transition">
+                    1. Öğrenci İhtiyaç Rehberi & Yol Haritası
+                </button>
+                <button type="button" id="resTabBtn-2" onclick="switchResultTab(2)" class="py-2.5 px-3 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold transition">
+                    2. Kuramsal & Rehberlik Değerlendirmesi
+                </button>
+            </div>
+
+            <!-- SEKME 1: ÖĞRENCİ İHTİYAÇ REHBERİ & YOL HARİTASI -->
+            <div id="resTabPanel-1" class="tab-panel space-y-4">
+                <div class="print-grid-2 grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <!-- Alt Boyut Puan Tablosu -->
+                    <div class="lg:col-span-6 print-card bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-1">Boyut ve Alt Alan Puan Özeti</h3>
+                        <p class="text-xs text-slate-500 mb-3">Likert ve kullanım sıklığı boyutlarının 5.00 üzerinden ortalamaları</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-500">
+                                        <th class="py-2 font-semibold">Boyut / Alan</th>
+                                        <th class="py-2 font-semibold text-right">Ortalama</th>
+                                        <th class="py-2 font-semibold text-right">Durum</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="subscalesTableBody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Öğrenciye Özel Yol Haritası -->
+                    <div class="lg:col-span-6 print-card bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-1">Öğrenciye Özel Gelişim Yol Haritası</h3>
+                        <p class="text-xs text-slate-500 mb-3">Öncelikli ihtiyaç alanlarınıza göre somut eylem adımları</p>
+                        <div id="recommendationsContainer" class="space-y-2.5"></div>
+                    </div>
+                </div>
+
+                <!-- Somut Dijital Çıktılar Değerlendirme Karnesi (7 Madde) -->
+                <div class="print-card bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3.5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Somut Dijital Çıktılar Değerlendirmesi (7 Madde)</h3>
+                            <p class="text-xs text-slate-500">Lise eğitimi süresince gerçekleşen somut çıktıların durumu ve dönüşüm analizi</p>
+                        </div>
+                        <span id="outputsBadgeTotal" class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold self-start sm:self-auto">0 / 7 Çıktı</span>
+                    </div>
+
+                    <div id="reportOutputEvalText" class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs sm:text-sm text-slate-800 leading-relaxed"></div>
+
+                    <div id="outputsChecklistSummary" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </div>
+            </div>
+
+            <!-- SEKME 2: KURAMSAL & REHBERLİK DEĞERLENDİRMESİ -->
+            <div id="resTabPanel-2" class="tab-panel hidden space-y-4">
+                <div class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="border-b border-slate-100 pb-3">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">TÜBİTAK 2204-A Kuramsal Çerçevesi</span>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">Sermaye, Habitus, Bilişsel Özerklik ve Dijital Dönüşüm Analizi</h3>
+                    </div>
+                    <div id="theoreticalCardsContainer" class="print-grid-2 grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+                </div>
+
+                <!-- Okul Rehberlik ve Danışman Öğretmen Müdahale Planı -->
+                <div class="print-card bg-indigo-50/70 rounded-2xl p-5 border border-indigo-200 shadow-sm space-y-2.5">
+                    <h3 class="font-bold text-indigo-950 text-sm sm:text-base">Okul Rehberlik Servisi ve Danışman Öğretmen İçin Yönlendirme Notu</h3>
+                    <p id="institutionalGuidanceText" class="text-xs sm:text-sm text-slate-800 leading-relaxed"></p>
+                    <div id="contextSummaryLine" class="pt-2.5 border-t border-indigo-200/80 text-xs text-indigo-950 font-medium space-y-1"></div>
+                </div>
+
+                <!-- EK 1 Kapsam ve Geçerlik Sınırı Uyarısı -->
+                <div class="print-card bg-slate-100/90 rounded-2xl p-4 sm:p-5 border border-slate-300">
+                    <div class="flex items-start gap-2.5">
+                        <span class="text-slate-700 font-bold text-sm mt-0.5">ℹ</span>
+                        <div>
+                            <h4 class="text-xs sm:text-sm font-bold text-slate-900">Bilimsel Kapsam ve Geçerlik Sınırı Bilgilendirmesi (EK 1 Uyum Notu)</h4>
+                            <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                                Bu rapor, öğrencinin kendi bildirimine dayalı bir farkındalık ve ihtiyaç haritası sunar. Elde edilen puanlar; standartlaştırılmış nesnel bir yeterlik/performans testi, ebeveynlerin gerçek ve eksiksiz habitus ölçümü veya okulun nesnel kurumsal kalite puanı olarak yorumlanmamalıdır. Kullanım sıklığı, cihaz sahipliği veya olumlu tutum/memnuniyet ifadeleri somut dijital çıktılarla özdeş değildir.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AÇIK UÇLU GELECEK DEĞERLENDİRMESİ NOTU -->
+            <div id="qualitativeReportBox" class="hidden print-card bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                <h3 class="font-bold text-slate-900 text-xs sm:text-sm mb-1">Öğrencinin Gelecek Değerlendirmesi</h3>
+                <p id="qualitativeReportText" class="text-xs text-slate-700 italic leading-relaxed"></p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Alt Bilgi -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 no-print">
+        3. Düzey Dijital Uçurum İhtiyaç Rehberi • Yalnızca canlı tarayıcı belleğinde çalışır; hiçbir veri kaydedilmez.
+    </footer>
+
+    <script>
+        // --- KAYNAK 4 FORM MADDELERİ ---
+        const EXTERNAL_INSTITUTIONS = [
+            { id: 'bilsem', label: 'Bilim ve Sanat Merkezi' },
+            { id: 'bilim_merkezi', label: 'Bilim merkezi' },
+            { id: 'deneyap', label: 'Deneyap Robotik, kodlama vb. eğitimler' },
+            { id: 'dil', label: 'Dil eğitimi' },
+            { id: 'dershane', label: 'Dershane/etüt' },
+            { id: 'cevrimici', label: 'Çevrim içi eğitimler' },
+            { id: 'yok', label: 'Yok' }
+        ];
+
+        const DIGITAL_ASSETS = [
+            { id: 'sinirsiz_net', label: 'Sınırsız İnternet erişimi' },
+            { id: 'kotali_net', label: 'Kotalı internet erişimi' },
+            { id: 'bilgisayar', label: 'Bilgisayar' },
+            { id: 'tablet', label: 'Tablet' },
+            { id: 'telefon', label: 'Akıllı Telefon' },
+            { id: 'ucretli_arac', label: 'Ücretli dijital araç (ChatGPT Plus, Canva Pro vb.)' },
+            { id: 'ek_donanim', label: 'Ek donanımlar (Yazıcı, robotik/kodlama seti vb.)' },
+            { id: 'diger_arac', label: 'Diğer' }
+        ];
+
+        const TOOL_FREQUENCY_ITEMS = [
+            { id: 'tf1', text: 'Yapay Zekâ Asistanları (ChatGPT, Claude, Gemini vb.)' },
+            { id: 'tf2', text: 'Görsel ve Sunum Tasarım Araçları (Canva, PowerPoint vb.)' },
+            { id: 'tf3', text: 'Çevrim İçi Eğitim ve Kurs Platformları (EBA, YouTube ders kanalları, Udemy vb.)' },
+            { id: 'tf4', text: 'Kodlama ve Geliştirme Ortamları (Arduino, Scratch, Python editörleri vb.)' },
+            { id: 'tf5', text: 'Yabancı Dil ve Çeviri Araçları (Duolingo, çeviri yazılımları vb.)' },
+            { id: 'tf6', text: 'Kod, veri ve yapay zekâ modeli paylaşım platformları (GitHub, Kaggle, Hugging Face vb.)' },
+            { id: 'tf7', text: 'Akademik Arama ve Dijital Kütüphaneler (Google Akademik, DergiPark, YÖK Tez, TÜBİTAK portalları, ResearchGate, arXiv, PubMed vb.)' },
+            { id: 'tf8', text: 'Bulut ve Ortak Çalışma Araçları (Google Docs/Drive, Notion, Trello vb.)' }
+        ];
+
+        const STEP3_GROUPS = [
+            {
+                key: 'culturalCapital',
+                title: 'Ailenin Kültürel Sermayesi ve İklimi',
+                desc: 'Ailenizin kültürel alışkanlıklarını ve imkânlarını göz önünde bulundurarak aşağıdaki ifadelere ne derece katıldığınızı belirtiniz.',
+                items: [
+                    { id: 'cc1', text: 'Ailemizde kişisel gelişimimiz için basılı ve dijital kaynaklar temin edilir.' },
+                    { id: 'cc2', text: 'Evimizde yabancı dildeki içerikler (kitap, haber, dijital platformlar vb.) takip edilir.' },
+                    { id: 'cc3', text: 'Ailemizde tiyatro, konser, sergi, konferans vb. etkinliklere zaman ayrılır.' }
+                ]
+            },
+            {
+                key: 'parentHabits',
+                title: 'Ebeveynlerin Dijital Alışkanlıkları',
+                desc: 'Anne ve babanızın dijital teknolojileri kullanma alışkanlıklarını, teknolojiye olan yaklaşımlarını düşünerek aşağıdaki ifadelere ne derece katıldığınızı belirtiniz.',
+                items: [
+                    { id: 'ph1', text: 'Ebeveynlerim dijital çözümleri hayatlarına adapte eder.' },
+                    { id: 'ph2', text: 'Ebeveynlerim dijital araçları eğitim veya üretim amaçlı kullanır.' },
+                    { id: 'ph3', text: 'Ebeveynlerim dijital araçlar ile ilgili temel teknik sorunları kendisi çözer.' },
+                    { id: 'ph4', text: 'Ebeveynlerim dijital ortamlardaki risklere (dolandırıcılık, kişisel verilerin çalınması, hesap güvenliği tehditleri vb.) karşı bilinçli davranır.' }
+                ]
+            },
+            {
+                key: 'schoolInfra',
+                title: 'Okulun Dijital ve Teknik Altyapısı',
+                desc: 'Okulunuzun teknolojik imkânlarını, bilgisayar, laboratuvar ve yazılım altyapısını göz önünde bulundurarak aşağıdaki ifadelere ne derece katıldığınızı belirtiniz.',
+                items: [
+                    { id: 'si1', text: 'Okulumdaki internet bağlantısı eğitim ve proje çalışmalarını kesintisiz destekler' },
+                    { id: 'si2', text: 'Okulumuzda öğrencilerin kullanımına sunulan bilgisayar veya tabletlerden yeterince yararlanırım.' },
+                    { id: 'si3', text: 'Okulumuzda kodlama, robotik, tasarım veya yapay zekâ çalışmaları için bulunan atölyelerden yararlanırım.' },
+                    { id: 'si4', text: 'İhtiyaç duyduğumuz lisanslı ya da açık kaynaklı yazılımlara okul üzerinden erişebilirim.' }
+                ]
+            },
+            {
+                key: 'schoolCulture',
+                title: 'Okulun Dijital Kültürü ve İklimi',
+                desc: 'Okulunuzdaki destek ve akran paylaşım ortamını düşünerek aşağıdaki ifadelere ne derece katıldığınızı belirtiniz.',
+                items: [
+                    { id: 'sc1', text: 'Okulumuzda düzenli olarak dijital teknolojileri kullanmayı öğrenmemiz için etkinlikler yapılır.' },
+                    { id: 'sc2', text: 'Okulumda dijital araçların etik kullanımı öğretilir.' },
+                    { id: 'sc3', text: 'Öğretmenlerimiz fikirlerimizi bilimsel proje veya dijital ürüne dönüştürmemize yardım eder.' },
+                    { id: 'sc4', text: 'Okulumuzda öğrencilerin birbiri ile dijital teknoloji bilgilerini paylaştığı bir iş birliği ortamı vardır.' },
+                    { id: 'sc5', text: 'Okulumuzda yeni dijital araçları denememiz teşvik edilir.' }
+                ]
+            }
+        ];
+
+        const STEP4_GROUPS = [
+            {
+                key: 'orientations',
+                title: 'Dijital Yönelimler',
+                desc: 'Dijital araçlarla ilgili aşağıdaki ifadelere ne ölçüde katıldığınızı belirtiniz.',
+                items: [
+                    { id: 'do1', text: 'Dijital araçların yeni özelliklerinin ne işe yaradığını öğrenmek isterim.' },
+                    { id: 'do2', text: 'Bir dijital sorunu çözemediğimde, farklı bir yöntem deneyerek yeniden çözmeye çalışırım.' },
+                    { id: 'do3', text: 'Fikirlerimi dijital araçlarla bir ürüne dönüştürmeyi önemserim.' },
+                    { id: 'do4', text: 'Dijital araçları ve yapay zekâyı kullanırken dürüstlük ve etik ilkelere uymayı kişisel bir sorumluluk olarak görürüm.' }
+                ]
+            },
+            {
+                key: 'usagePurposes',
+                title: 'Kullanım Amaçları',
+                desc: 'Dijital teknolojileri okul çalışmalarınızda, projelerinizde veya kişisel gelişiminizde hangi amaçlarla kullandığınızı göz önünde bulundurarak aşağıdaki ifadelere ne derece katıldığınızı belirtiniz.',
+                items: [
+                    { id: 'up1', text: 'Dijital araçları metin, görsel, kod, sunum veya dijital tasarım gibi özgün ürünler oluşturmak amacıyla kullanırım.' },
+                    { id: 'up2', text: 'Yapay zeka araçlarını yeni fikirler üretmek ve alternatif çözümler aramak amacıyla kullanırım.' },
+                    { id: 'up3', text: 'Dijital araçları yabancı dil öğrenmek amacıyla kullanırım.' },
+                    { id: 'up4', text: 'Dijital ve yapay zeka araçlarını okul ödevlerini kendim yapmak yerine doğrudan yaptırmak amacıyla kullanırım.', isRisk: true },
+                    { id: 'up5', text: 'Dijital araçları ve yapay zekâyı eğlenmek, vakit geçirmek veya anlık meraklarımı gidermek amacıyla kullanırım.' }
+                ]
+            },
+            {
+                key: 'aiCompetency',
+                title: 'Dijital Yeterlilik ve YZ Okuryazarlığı',
+                desc: 'Dijital araç seçimi, yapay zekâ kullanımı ve bilgi sorgulama becerilerinizi düşünerek aşağıdaki ifadelere ne derece katıldığınızı belirtiniz.',
+                items: [
+                    { id: 'ac1', text: 'Yapmam gereken göreve en uygun dijital aracı seçebilirim.' },
+                    { id: 'ac2', text: 'Yapay zekâ araçlarından istediğim çıktıyı alabilmek için doğru istemler (prompt) oluştururum.' },
+                    { id: 'ac3', text: 'Dijital kaynaklardan aldığım bilgilerin güvenilirliğini sorgularım.' },
+                    { id: 'ac4', text: 'Ürettiğim çalışmalarda telif, kaynak gösterme ve akademik dürüstlük ilkelerine dikkat edebilir; YZ kullanımını şeffafça belirtebilirim.' }
+                ]
+            }
+        ];
+
+        const STEP5_GROUPS = [
+            {
+                key: 'academicBenefit',
+                title: 'Somut Dijital Fayda (Akademik Kazanımlar)',
+                desc: 'Dijital araçların ders, proje ve sınav başarınıza katkılarını düşünerek aşağıdaki ifadelere ne derece katıldığınızı belirtiniz.',
+                items: [
+                    { id: 'ab1', text: 'Dijital becerilerim bir proje veya araştırmayı tamamlamamı sağladı.' },
+                    { id: 'ab2', text: 'Dijital becerilerim kurs, sertifika, proje veya yarışma gibi fırsatları değerlendirmeme katkı sağladı.' },
+                    { id: 'ab3', text: 'Çevrimiçi kaynakları kullanmak derslerimde başarımı yükseltti.' }
+                ]
+            },
+            {
+                key: 'socialCareerBenefit',
+                title: 'Somut Dijital Fayda (Sosyal ve Kariyer Kazanımları)',
+                desc: 'Dijital araçların proje iş birlikleri, üretim ve kariyer/sosyal kazanımlarınıza katkılarını düşünerek aşağıdaki ifadelere ne derece katıldığınızı belirtiniz.',
+                items: [
+                    { id: 'scb1', text: 'Dijital araçları kullanarak ulusal veya uluslararası (eTwinning, Erasmus+ projeleri, çevrim içi yarışmalar/hackathonlar, gençlik forumları vb.) iş birliklerine katıldım.' },
+                    { id: 'scb2', text: 'Dijital becerilerim, yaratıcı ve sanatsal alanlarda özgün bir ürün ortaya koymama katkı sağladı.' },
+                    { id: 'scb3', text: 'Dijital platformlar sayesinde eğitimim ve meslek hedefimle ilgili fikirlerimi gerçekleştirmeme katkı sağlayacak yetkin kişilerle (yazılımcılar, tasarımcılar, akademisyenler, girişimciler vb.) bağlantı kurdum.' }
+                ]
+            }
+        ];
+
+        const CONCRETE_OUTPUT_ITEMS = [
+            { id: 'out1', shortTitle: 'Özgün dijital içerik/tasarım', text: 'Özgün bir dijital içerik, tasarım veya görsel materyal ürettim.', stepHint: 'Ürettiğiniz özgün görsel, sunum veya tasarım çalışmalarını bir portfolyoda biriktirin.' },
+            { id: 'out2', shortTitle: 'Yazılım/kod/prototip', text: 'Özgün bir yazılım, kod, uygulama veya prototip geliştirdim.', stepHint: 'Kodlama/tasarım araçlarıyla küçük bir prototip veya uygulama geliştirip test edin.' },
+            { id: 'out3', shortTitle: 'Çevrim içi yayın', text: 'Ürettiğim özgün bir dijital çalışmayı çevrim içi bir platformda yayımladım.', stepHint: 'Özgün çalışmanızı GitHub, Behance, blog veya proje sayfası gibi açık bir platformda yayımlayarak görünür kılın.' },
+            { id: 'out4', shortTitle: 'Toplumsal/çevresel proje', text: 'Toplumsal, çevresel veya küresel bir soruna çözüm üretmek amacıyla dijital imkânlarla yürütülen yerel, ulusal veya uluslararası bir çalışmada / projede görev aldım.', stepHint: 'Çevrenizdeki veya küresel ölçekteki bir soruna dijital çözüm üreten takım/proje çalışmalarına katılın.' },
+            { id: 'out5', shortTitle: 'Yarışma/proje belgesi veya derece', text: 'Katıldığım proje veya yarışmalar (TÜBİTAK, TEKNOFEST, Hackathon/Ideathon vb.) sonucunda resmi bir derece veya katılım belgesi aldım.', stepHint: 'Geliştirdiğiniz fikri veya prototipi TÜBİTAK, TEKNOFEST, Hackathon veya okul proje çağrılarına başvuru haline getirin.' },
+            { id: 'out6', shortTitle: 'Burs/destek/özel eğitim/kabul', text: 'Dijital çalışmalarımla burs, maddi destek, özel eğitim veya kabul hakkı kazandım.', stepHint: 'Belgelendirilebilir projelerinizi ve portfolyonuzu burs, özel eğitim veya program kabul başvurularında sunun.' },
+            { id: 'out7', shortTitle: 'Mentörlük veya staj teklifi', text: 'Ürettiğim dijital çalışmalar sayesinde sektör profesyonellerinden mentörlük veya staj teklifi aldım.', stepHint: 'Çalışmalarınızı paylaşarak alan uzmanları, eğitmenler veya mentorlarla geri bildirim ve staj/mentörlük bağlantısı kurun.' }
+        ];
+
+        let currentStep = 1;
+        const totalSteps = 6;
+        const stepNames = [
+            'Kişisel, Okul ve Çalışma Bağlamı',
+            'Dijital Olanaklar ve Araç/Platform Kullanım Sıklığı',
+            'Aile Kültürel Sermayesi, Ebeveyn Alışkanlıkları ve Okul Bağlamı',
+            'Dijital Yönelimler, Kullanım Amaçları ve Dijital Yeterlilik / YZ Okuryazarlığı',
+            'Somut Dijital Fayda (Akademik, Sosyal ve Kariyer Kazanımları)',
+            'Somut Dijital Çıktılar ve Gelecek Değerlendirmesi'
+        ];
+
+        function initForm() {
+            renderExternalInstitutions();
+            renderAssetCheckboxes('ownedAssetsContainer', 'owned_asset', 'Hiçbiri yok');
+            renderAssetCheckboxes('usableAssetsContainer', 'usable_asset', 'Hiçbiri');
+            renderFrequencyItems();
+            renderLikertGroups('step3Container', STEP3_GROUPS);
+            renderLikertGroups('step4Container', STEP4_GROUPS);
+            renderLikertGroups('step5Container', STEP5_GROUPS);
+            renderConcreteOutputs();
+            updateLiveOutputsEvaluation();
+        }
+
+        function renderExternalInstitutions() {
+            const container = document.getElementById('externalInstitutionsContainer');
+            container.innerHTML = EXTERNAL_INSTITUTIONS.map(inst => `
+                <label class="cursor-pointer select-none">
+                    <input type="checkbox" name="ext_inst" value="${inst.id}" onchange="handleExclusiveCheckbox('ext_inst', 'yok', '${inst.id}', this.checked)" class="peer sr-only">
+                    <div class="p-3 rounded-xl border border-slate-200 bg-white peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-900 text-xs font-medium transition flex items-center gap-2 h-full">
+                        <span class="w-4 h-4 rounded border border-slate-300 flex items-center justify-center text-[10px] peer-checked:bg-indigo-600 peer-checked:border-indigo-600 peer-checked:text-white shrink-0">✓</span>
+                        <span>${inst.label}</span>
+                    </div>
+                </label>
+            `).join('');
+        }
+
+        function renderAssetCheckboxes(containerId, inputName, noneLabel) {
+            const container = document.getElementById(containerId);
+            const items = [...DIGITAL_ASSETS, { id: 'none', label: noneLabel }];
+            container.innerHTML = items.map(item => `
+                <label class="cursor-pointer select-none">
+                    <input type="checkbox" name="${inputName}" value="${item.id}" onchange="handleExclusiveCheckbox('${inputName}', 'none', '${item.id}', this.checked)" class="peer sr-only">
+                    <div class="p-3 rounded-xl border border-slate-200 bg-white peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-900 text-xs font-medium transition flex items-center gap-2 h-full">
+                        <span class="w-4 h-4 rounded border border-slate-300 flex items-center justify-center text-[10px] peer-checked:bg-indigo-600 peer-checked:border-indigo-600 peer-checked:text-white shrink-0">✓</span>
+                        <span>${item.label}</span>
+                    </div>
+                </label>
+            `).join('');
+        }
+
+        function handleExclusiveCheckbox(groupName, noneVal, clickedVal, isChecked) {
+            const boxes = document.querySelectorAll(`input[name="${groupName}"]`);
+            if (clickedVal === noneVal && isChecked) {
+                boxes.forEach(b => { if (b.value !== noneVal) b.checked = false; });
+            } else if (clickedVal !== noneVal && isChecked) {
+                boxes.forEach(b => { if (b.value === noneVal) b.checked = false; });
+            }
+        }
+
+        function renderFrequencyItems() {
+            const container = document.getElementById('toolFrequencyContainer');
+            const freqLabels = [
+                '1 Hiç Kullanmıyorum',
+                '2 Nadiren',
+                '3 Bazen',
+                '4 Sık Sık',
+                '5 Çok Sık'
+            ];
+            container.innerHTML = TOOL_FREQUENCY_ITEMS.map((item, idx) => `
+                <div class="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+                    <p class="text-xs sm:text-sm font-semibold text-slate-800 mb-2.5">${idx + 1}. ${item.text}</p>
+                    <div class="grid grid-cols-5 gap-1.5">
+                        ${[1, 2, 3, 4, 5].map(val => `
+                            <label class="cursor-pointer text-center">
+                                <input type="radio" name="${item.id}" value="${val}" ${val === 1 ? 'checked' : ''} class="peer sr-only">
+                                <div class="py-2 px-1 rounded-lg border border-slate-200 bg-white peer-checked:border-indigo-600 peer-checked:bg-indigo-600 peer-checked:text-white text-[10px] sm:text-xs font-medium transition leading-tight">
+                                    <span class="block font-bold">${val}</span>
+                                    <span class="hidden sm:block text-[10px] opacity-90">${freqLabels[val - 1].substring(2)}</span>
+                                </div>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderLikertGroups(containerId, groups) {
+            const container = document.getElementById(containerId);
+            const scaleLabels = [
+                '1 - Hiç Katılmıyorum',
+                '2 - Katılmıyorum',
+                '3 - Kararsızım',
+                '4 - Katılıyorum',
+                '5 - Kesinlikle Katılıyorum'
+            ];
+            container.innerHTML = groups.map(group => `
+                <div class="space-y-3">
+                    <div class="bg-indigo-50/80 px-3.5 py-2.5 rounded-xl border border-indigo-100">
+                        <h4 class="text-sm sm:text-base font-bold text-indigo-950">${group.title}</h4>
+                        <p class="text-xs text-indigo-900/80 mt-0.5">${group.desc}</p>
+                    </div>
+                    <div class="space-y-3">
+                        ${group.items.map((item, idx) => `
+                            <div class="p-3.5 rounded-xl ${item.isRisk ? 'bg-amber-50/70 border border-amber-200' : 'bg-slate-50/70 border border-slate-200/80'}">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                                    <p class="text-xs sm:text-sm font-medium text-slate-800">${idx + 1}. ${item.text}</p>
+                                    ${item.isRisk ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">Bilişsel Özerklik Kontrolü</span>' : ''}
+                                </div>
+                                <div class="grid grid-cols-5 gap-1.5">
+                                    ${[1, 2, 3, 4, 5].map(val => `
+                                        <label class="cursor-pointer text-center">
+                                            <input type="radio" name="${item.id}" value="${val}" ${val === 3 ? 'checked' : ''} class="peer sr-only">
+                                            <div class="py-2 px-1 rounded-lg border border-slate-200 bg-white peer-checked:border-indigo-600 peer-checked:bg-indigo-600 peer-checked:text-white text-[10px] sm:text-xs font-medium transition leading-tight">
+                                                <span class="block font-bold">${val}</span>
+                                                <span class="hidden sm:block text-[10px] opacity-90">${scaleLabels[val - 1].substring(4)}</span>
+                                            </div>
+                                        </label>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderConcreteOutputs() {
+            const container = document.getElementById('concreteOutputsContainer');
+            container.innerHTML = CONCRETE_OUTPUT_ITEMS.map((item, idx) => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-white border border-emerald-100">
+                    <span class="text-xs sm:text-sm text-slate-800 font-medium">${idx + 1}. ${item.text}</span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="${item.id}" value="1" onchange="updateLiveOutputsEvaluation()" class="peer sr-only">
+                            <div class="px-3.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">Evet</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="${item.id}" value="0" checked onchange="updateLiveOutputsEvaluation()" class="peer sr-only">
+                            <div class="px-3.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 peer-checked:bg-slate-700 peer-checked:text-white peer-checked:border-slate-700 transition">Hayır</div>
+                        </label>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- CANLI SOMUT ÇIKTILAR DEĞERLENDİRMESİ (FORM İÇİ + RAPOR) ---
+        function buildOutputsEvaluationData() {
+            const achieved = [];
+            const missing = [];
+            CONCRETE_OUTPUT_ITEMS.forEach(item => {
+                const isYes = getRadioVal(item.id, '0') === '1';
+                if (isYes) achieved.push(item);
+                else missing.push(item);
+            });
+
+            const count = achieved.length;
+            let tierLabel = '';
+            let tierClass = '';
+            let summary = '';
+
+            if (count === 0) {
+                tierLabel = 'Başlangıç Düzeyi (0/7)';
+                tierClass = 'bg-rose-400/20 text-rose-200 border-rose-300/30';
+                summary = 'Henüz 7 somut çıktı maddesinin hiçbirinde “Evet” işaretlenmemiş. Proje raporundaki Ragnedda’nın dijital sermaye ve DiSTO’nun kullanım–sonuç ayrımı çerçevesinde; cihaz veya uygulama kullanımı tek başına 3. düzey somut çıktı sayılmaz. İlk somut adımı atmak için küçük bir özgün içerik, tasarım veya kod prototipi üretip paylaşmaya odaklanabilirsiniz.';
+            } else if (count <= 2) {
+                tierLabel = `Temel Üretim Düzeyi (${count}/7)`;
+                tierClass = 'bg-amber-400/20 text-amber-200 border-amber-300/30';
+                summary = `${count}/7 somut çıktı elde etmişsiniz. Bireysel veya başlangıç düzeyinde üretimleriniz bulunuyor; ancak 3. düzey dijital uçurumu kapatmak için bu üretimleri çevrim içi yayımlama, yarışma/proje başvurusu (TÜBİTAK, TEKNOFEST, Hackathon vb.) veya toplumsal/ekip çalışmaları aracılığıyla görünür ve kurumsal karşılığı olan çıktılara dönüştürmeniz kritik önemdedir.`;
+            } else if (count <= 4) {
+                tierLabel = `Gelişen Dönüşüm Düzeyi (${count}/7)`;
+                tierClass = 'bg-sky-400/20 text-sky-200 border-sky-300/30';
+                summary = `${count}/7 somut çıktı gerçekleştirmişsiniz. Üretimlerinizi yalnızca bireysel çabada bırakmayıp bazı görünür sonuçlara taşıyabilmişsiniz. Bir sonraki aşamada burs/özel eğitim/kabul başvuruları ile sektör profesyonellerinden mentörlük veya staj fırsatları gibi uzun vadeli kariyer kazanımlarına odaklanabilirsiniz.`;
+            } else {
+                tierLabel = `Çok Alanlı & Yüksek Dönüşüm (${count}/7)`;
+                tierClass = 'bg-emerald-400/20 text-emerald-200 border-emerald-300/30';
+                summary = `${count}/7 somut çıktı ile güçlü bir 3. düzey dönüşüm sergiliyorsunuz. Dijital ve yapay zekâ kullanımınızı hem özgün ürün/proje/yarışma sonuçlarına hem de kamuya açık görünürlük, ekip/toplumsal katkı ve kariyer fırsatlarına dönüştürebilmişsiniz; elde ettiğiniz birikimi akran rehberliği ve ileri düzey projelerle pekiştirebilirsiniz.`;
+            }
+
+            return { count, achieved, missing, tierLabel, tierClass, summary };
+        }
+
+        function updateLiveOutputsEvaluation() {
+            const evalData = buildOutputsEvaluationData();
+            document.getElementById('liveOutputCountPill').textContent = `${evalData.count} / 7 Çıktı`;
+            const badge = document.getElementById('liveOutputTierBadge');
+            badge.textContent = evalData.tierLabel;
+            badge.className = `px-3 py-1 rounded-full text-xs font-bold border ${evalData.tierClass}`;
+            document.getElementById('liveOutputSummaryText').textContent = evalData.summary;
+
+            const achList = document.getElementById('liveAchievedList');
+            achList.innerHTML = evalData.achieved.length > 0
+                ? evalData.achieved.map(a => `<li class="flex items-start gap-1.5"><span class="text-emerald-300 font-bold">✓</span><span>${a.text}</span></li>`).join('')
+                : '<li class="text-slate-300 italic">Henüz “Evet” işaretlenen somut çıktı bulunmuyor.</li>';
+
+            const missList = document.getElementById('liveMissingStepsList');
+            const topMissing = evalData.missing.slice(0, 3);
+            missList.innerHTML = topMissing.length > 0
+                ? topMissing.map(m => `<li class="flex items-start gap-1.5"><span class="text-amber-300 font-bold">→</span><span><strong>${m.shortTitle}:</strong> ${m.stepHint}</span></li>`).join('')
+                : '<li class="text-emerald-200 font-medium">Tüm 7 somut çıktı maddesini gerçekleştirmişsiniz!</li>';
+        }
+
+        // --- ADIM GEÇİŞLERİ ---
+        function goToStep(step) {
+            if (step < 1 || step > totalSteps) return;
+            currentStep = step;
+            document.querySelectorAll('.form-step').forEach((el, idx) => {
+                el.classList.toggle('hidden', idx + 1 !== currentStep);
+            });
+
+            for (let i = 1; i <= totalSteps; i++) {
+                const tab = document.getElementById(`tab-${i}`);
+                if (i === currentStep) {
+                    tab.className = 'py-1.5 px-1 text-[11px] sm:text-xs font-semibold rounded-lg bg-indigo-600 text-white truncate transition';
+                } else if (i < currentStep) {
+                    tab.className = 'py-1.5 px-1 text-[11px] sm:text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 truncate transition';
+                } else {
+                    tab.className = 'py-1.5 px-1 text-[11px] sm:text-xs font-medium rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 truncate transition';
+                }
+            }
+
+            const pct = Math.round((currentStep / totalSteps) * 100);
+            document.getElementById('progressBar').style.width = `${pct}%`;
+            document.getElementById('stepLabel').textContent = `Adım ${currentStep} / ${totalSteps}: ${stepNames[currentStep - 1]}`;
+            document.getElementById('stepPercent').textContent = `%${pct} Tamamlandı`;
+
+            document.getElementById('prevBtn').classList.toggle('hidden', currentStep === 1);
+            document.getElementById('nextBtn').classList.toggle('hidden', currentStep === totalSteps);
+            document.getElementById('submitBtn').classList.toggle('hidden', currentStep !== totalSteps);
+
+            if (currentStep === 6) updateLiveOutputsEvaluation();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changeStep(delta) {
+            goToStep(currentStep + delta);
+        }
+
+        function switchResultTab(tabIndex) {
+            [1, 2].forEach(idx => {
+                const btn = document.getElementById(`resTabBtn-${idx}`);
+                const panel = document.getElementById(`resTabPanel-${idx}`);
+                if (idx === tabIndex) {
+                    btn.className = 'py-2.5 px-3 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-bold transition';
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = 'py-2.5 px-3 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold transition';
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        // --- 4 ÖRNEK ÖĞRENCİ PROFİLİ ---
+        function fillSampleData(profileKey) {
+            if (!profileKey) return;
+
+            const profiles = {
+                high_cap_low_out: {
+                    gender: 'K', grade: '11. Sınıf', schoolType: 'İmam Hatip Lisesi',
+                    motherEdu: 'Lisans (Üniversite)', fatherEdu: 'Lisans (Üniversite)',
+                    economicStatus: 'Orta gelir düzeyinde',
+                    studyCondition: 'Kendime ait müstakil bir çalışma odam var.',
+                    extInst: ['dil'],
+                    ownedAssets: ['sinirsiz_net', 'bilgisayar', 'tablet', 'telefon', 'ucretli_arac'],
+                    usableAssets: ['sinirsiz_net', 'bilgisayar', 'tablet', 'telefon', 'ucretli_arac'],
+                    freq: { tf1: 4, tf2: 4, tf3: 3, tf4: 2, tf5: 4, tf6: 1, tf7: 2, tf8: 3 },
+                    likert: {
+                        cc1: 4, cc2: 4, cc3: 3,
+                        ph1: 4, ph2: 3, ph3: 3, ph4: 4,
+                        si1: 3, si2: 3, si3: 2, si4: 3,
+                        sc1: 3, sc2: 4, sc3: 3, sc4: 3, sc5: 3,
+                        do1: 4, do2: 4, do3: 3, do4: 5,
+                        up1: 3, up2: 3, up3: 4, up4: 2, up5: 3,
+                        ac1: 4, ac2: 4, ac3: 4, ac4: 4,
+                        ab1: 3, ab2: 2, ab3: 4,
+                        scb1: 2, scb2: 3, scb3: 2
+                    },
+                    outputs: [1, 0, 0, 0, 0, 0, 0],
+                    note: 'İmam Hatip Lisesinde okuyorum; cihaz ve yapay zekâ erişimim var ancak ürettiğim sunum ve tasarımları proje yarışması veya çevrim içi yayın gibi somut çıktılara dönüştürme konusunda desteğe ihtiyacım var.'
+                },
+                cognitive_risk: {
+                    gender: 'E', grade: '10. Sınıf', schoolType: 'Anadolu Lisesi',
+                    motherEdu: 'Lise', fatherEdu: 'Lisans (Üniversite)',
+                    economicStatus: 'Ortalamanın üstünde',
+                    studyCondition: 'Kendime ait müstakil bir çalışma odam var.',
+                    extInst: ['yok'],
+                    ownedAssets: ['sinirsiz_net', 'bilgisayar', 'telefon', 'ucretli_arac'],
+                    usableAssets: ['sinirsiz_net', 'bilgisayar', 'telefon', 'ucretli_arac'],
+                    freq: { tf1: 5, tf2: 3, tf3: 2, tf4: 1, tf5: 3, tf6: 1, tf7: 1, tf8: 2 },
+                    likert: {
+                        cc1: 4, cc2: 3, cc3: 3,
+                        ph1: 4, ph2: 2, ph3: 2, ph4: 3,
+                        si1: 4, si2: 3, si3: 2, si4: 3,
+                        sc1: 3, sc2: 2, sc3: 2, sc4: 3, sc5: 3,
+                        do1: 3, do2: 2, do3: 2, do4: 2,
+                        up1: 2, up2: 3, up3: 2, up4: 5, up5: 5,
+                        ac1: 3, ac2: 3, ac3: 2, ac4: 2,
+                        ab1: 2, ab2: 2, ab3: 3,
+                        scb1: 1, scb2: 2, scb3: 1
+                    },
+                    outputs: [0, 0, 0, 0, 0, 0, 0],
+                    note: ''
+                },
+                out_of_school: {
+                    gender: 'K', grade: '11. Sınıf', schoolType: 'Fen Lisesi',
+                    motherEdu: 'Lisansüstü (Yüksek Lisans)', fatherEdu: 'Doktora',
+                    economicStatus: 'Ortalamanın üstünde',
+                    studyCondition: 'Kendime ait müstakil bir çalışma odam var.',
+                    extInst: ['bilsem', 'deneyap', 'cevrimici'],
+                    ownedAssets: ['sinirsiz_net', 'bilgisayar', 'tablet', 'telefon', 'ucretli_arac', 'ek_donanim'],
+                    usableAssets: ['sinirsiz_net', 'bilgisayar', 'tablet', 'telefon', 'ucretli_arac', 'ek_donanim'],
+                    freq: { tf1: 5, tf2: 4, tf3: 5, tf4: 5, tf5: 4, tf6: 4, tf7: 4, tf8: 5 },
+                    likert: {
+                        cc1: 5, cc2: 5, cc3: 4,
+                        ph1: 4, ph2: 4, ph3: 4, ph4: 5,
+                        si1: 4, si2: 3, si3: 3, si4: 4,
+                        sc1: 4, sc2: 4, sc3: 4, sc4: 4, sc5: 4,
+                        do1: 5, do2: 5, do3: 5, do4: 5,
+                        up1: 5, up2: 5, up3: 4, up4: 1, up5: 3,
+                        ac1: 5, ac2: 5, ac3: 5, ac4: 5,
+                        ab1: 5, ab2: 5, ab3: 5,
+                        scb1: 5, scb2: 4, scb3: 4
+                    },
+                    outputs: [1, 1, 1, 1, 1, 0, 1],
+                    note: 'BİLSEM ve Deneyap ortamlarında geliştirdiğim yazılım ve proje çalışmalarını yarışmalara ve çevrim içi yayınlara dönüştürmek geleceğimde araştırma ve tasarım odaklı bir kariyer kurmama yardımcı oluyor.'
+                },
+                multi_disadv: {
+                    gender: 'E', grade: '10. Sınıf', schoolType: 'Mesleki Teknik Lise',
+                    motherEdu: 'İlkokul', fatherEdu: 'Ortaokul',
+                    economicStatus: 'Ortalamanın altında',
+                    studyCondition: 'Evde herkesin kullandığı ortak alanları (salon, mutfak vb.) çalışma alanı olarak kullanıyorum.',
+                    extInst: ['yok'],
+                    ownedAssets: ['kotali_net', 'telefon'],
+                    usableAssets: ['kotali_net', 'telefon'],
+                    freq: { tf1: 2, tf2: 2, tf3: 3, tf4: 2, tf5: 2, tf6: 1, tf7: 1, tf8: 1 },
+                    likert: {
+                        cc1: 2, cc2: 1, cc3: 1,
+                        ph1: 2, ph2: 1, ph3: 1, ph4: 2,
+                        si1: 2, si2: 2, si3: 2, si4: 2,
+                        sc1: 2, sc2: 3, sc3: 2, sc4: 2, sc5: 2,
+                        do1: 4, do2: 4, do3: 4, do4: 4,
+                        up1: 2, up2: 3, up3: 2, up4: 2, up5: 3,
+                        ac1: 3, ac2: 2, ac3: 3, ac4: 3,
+                        ab1: 2, ab2: 2, ab3: 2,
+                        scb1: 1, scb2: 2, scb3: 1
+                    },
+                    outputs: [0, 0, 0, 0, 0, 0, 0],
+                    note: 'Evde yalnızca telefon ve kotalı internetim var; okul laboratuvarları ve ücretsiz atölyelerle desteklenirsem kendi projelerimi üretebileceğime inanıyorum.'
+                }
+            };
+
+            const data = profiles[profileKey];
+            if (!data) return;
+
+            setRadio('gender', data.gender);
+            setRadio('grade', data.grade);
+            document.getElementById('schoolType').value = data.schoolType;
+            document.getElementById('motherEdu').value = data.motherEdu;
+            document.getElementById('fatherEdu').value = data.fatherEdu;
+            document.getElementById('economicStatus').value = data.economicStatus;
+            document.getElementById('studyCondition').value = data.studyCondition;
+
+            setCheckboxes('ext_inst', data.extInst);
+            setCheckboxes('owned_asset', data.ownedAssets);
+            setCheckboxes('usable_asset', data.usableAssets);
+
+            Object.entries(data.freq).forEach(([k, v]) => setRadio(k, String(v)));
+            Object.entries(data.likert).forEach(([k, v]) => setRadio(k, String(v)));
+            CONCRETE_OUTPUT_ITEMS.forEach((item, i) => setRadio(item.id, String(data.outputs[i])));
+            document.getElementById('qualitativeNote').value = data.note || '';
+
+            updateLiveOutputsEvaluation();
+            showToast('Örnek öğrenci verisi belleğe yüklendi. Karneniz oluşturuluyor...');
+            setTimeout(() => analyzeNeeds(), 260);
+        }
+
+        function setCheckboxes(name, values) {
+            document.querySelectorAll(`input[name="${name}"]`).forEach(cb => {
+                cb.checked = values.includes(cb.value);
+            });
+        }
+
+        function setRadio(name, val) {
+            const el = document.querySelector(`input[name="${name}"][value="${val}"]`);
+            if (el) el.checked = true;
+        }
+
+        function getRadioVal(name, defaultVal = '3') {
+            const el = document.querySelector(`input[name="${name}"]:checked`);
+            return el ? el.value : defaultVal;
+        }
+
+        function mean(arr) {
+            return arr.reduce((a, b) => a + b, 0) / arr.length;
+        }
+
+        function getStatusLabel(avg) {
+            if (avg >= 3.8) return { text: 'Güçlü', cls: 'bg-emerald-100 text-emerald-800' };
+            if (avg >= 2.8) return { text: 'Orta', cls: 'bg-amber-100 text-amber-800' };
+            return { text: 'Destek Gerekli', cls: 'bg-rose-100 text-rose-800' };
+        }
+
+        // --- ANALİZ MOTORU ---
+        function analyzeNeeds() {
+            updateLiveOutputsEvaluation();
+
+            const gender = getRadioVal('gender', 'K');
+            const grade = getRadioVal('grade', '11. Sınıf');
+            const schoolType = document.getElementById('schoolType').value;
+            const econStatus = document.getElementById('economicStatus').value;
+            const studyCond = document.getElementById('studyCondition').value;
+
+            const activeInstitutions = Array.from(document.querySelectorAll('input[name="ext_inst"]:checked'))
+                .filter(cb => cb.value !== 'yok')
+                .map(cb => EXTERNAL_INSTITUTIONS.find(x => x.id === cb.value)?.label || cb.value);
+
+            const ownedCount = Array.from(document.querySelectorAll('input[name="owned_asset"]:checked'))
+                .filter(cb => cb.value !== 'none').length;
+            const usableCount = Array.from(document.querySelectorAll('input[name="usable_asset"]:checked'))
+                .filter(cb => cb.value !== 'none').length;
+
+            const econScoreMap = {
+                'Ortalamanın çok altında': 1,
+                'Ortalamanın altında': 2,
+                'Orta gelir düzeyinde': 3,
+                'Ortalamanın üstünde': 4,
+                'Ortalamanın çok üstünde': 5
+            };
+            const econScore = econScoreMap[econStatus] || 3;
+            const roomScore = studyCond.startsWith('Kendime ait müstakil') ? 5 : (studyCond.startsWith('Okul pansiyonunda') ? 3 : 2);
+
+            const toolFreqAvg = mean([1, 2, 3, 4, 5, 6, 7, 8].map(i => Number(getRadioVal(`tf${i}`, '1'))));
+            const culturalCapitalAvg = mean([1, 2, 3].map(i => Number(getRadioVal(`cc${i}`, '3'))));
+            const parentHabitsAvg = mean([1, 2, 3, 4].map(i => Number(getRadioVal(`ph${i}`, '3'))));
+            const schoolInfraAvg = mean([1, 2, 3, 4].map(i => Number(getRadioVal(`si${i}`, '3'))));
+            const schoolCultureAvg = mean([1, 2, 3, 4, 5].map(i => Number(getRadioVal(`sc${i}`, '3'))));
+            const orientationsAvg = mean([1, 2, 3, 4].map(i => Number(getRadioVal(`do${i}`, '3'))));
+
+            const productiveUsageAvg = mean([1, 2, 3].map(i => Number(getRadioVal(`up${i}`, '3'))));
+            const homeworkDelegationScore = Number(getRadioVal('up4', '3'));
+            const entertainmentScore = Number(getRadioVal('up5', '3'));
+
+            const aiCompetencyAvg = mean([1, 2, 3, 4].map(i => Number(getRadioVal(`ac${i}`, '3'))));
+            const credibilityCheckScore = Number(getRadioVal('ac3', '3'));
+            const ethicsTransparencyScore = Number(getRadioVal('ac4', '3'));
+            const ethicsOrientationScore = Number(getRadioVal('do4', '3'));
+
+            const academicBenefitAvg = mean([1, 2, 3].map(i => Number(getRadioVal(`ab${i}`, '3'))));
+            const socialCareerBenefitAvg = mean([1, 2, 3].map(i => Number(getRadioVal(`scb${i}`, '3'))));
+            const totalSdfAvg = mean([academicBenefitAvg, socialCareerBenefitAvg]);
+
+            const usableRatioPct = Math.round((usableCount / DIGITAL_ASSETS.length) * 100);
+            const level1CompositePct = Math.min(100, Math.round(
+                ((culturalCapitalAvg / 5) * 35) +
+                ((usableCount / DIGITAL_ASSETS.length) * 40) +
+                ((econScore / 5) * 15) +
+                ((roomScore / 5) * 10)
+            ));
+
+            const level2Avg = mean([orientationsAvg, productiveUsageAvg, aiCompetencyAvg]);
+            const outputsEval = buildOutputsEvaluationData();
+            const outputCount = outputsEval.count;
+
+            const level3Index = Math.round(((totalSdfAvg / 5) * 50) + ((outputCount / CONCRETE_OUTPUT_ITEMS.length) * 50));
+
+            // Tarih / Saat
+            const now = new Date();
+            const dateTimeStr = now.toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' }) + ' ' + now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('printDateValue').textContent = dateTimeStr;
+            document.getElementById('reportDateBadge').textContent = dateTimeStr;
+
+            // Bilişsel Özerklik & Akademik Dürüstlük Risk Uyarısı
+            const riskBox = document.getElementById('cognitiveRiskAlert');
+            const hasRisk = homeworkDelegationScore >= 3 || credibilityCheckScore < 3 || ethicsTransparencyScore < 3 || ethicsOrientationScore < 3;
+            if (hasRisk) {
+                const flags = [];
+                if (homeworkDelegationScore >= 3) {
+                    flags.push(`ödevleri kendiniz yapmak yerine doğrudan yaptırma eğiliminin yüksek olması (${homeworkDelegationScore}/5)`);
+                }
+                if (credibilityCheckScore < 3) {
+                    flags.push('dijital kaynaklardan alınan bilgilerin güvenilirliğini sorgulama puanının düşük olması');
+                }
+                if (ethicsTransparencyScore < 3 || ethicsOrientationScore < 3) {
+                    flags.push('telif/kaynak gösterme, dürüstlük ve şeffaf YZ bildirimi göstergelerinin destek gerektirmesi');
+                }
+                document.getElementById('cognitiveRiskText').textContent =
+                    `Proje raporundaki DigComp 3.0 ve UNESCO Öğrenciler İçin Yapay Zekâ Yeterlik Çerçevesi doğrultusunda; yapay zekâ öğrencinin düşünme ve değerlendirme sorumluluğunun yerine geçen bir otorite değil, bilişsel özerkliği güçlendiren bir araç olmalıdır. Yanıtlarınızda ${flags.join('; ')} nedeniyle eleştirel doğrulama ve akademik dürüstlük pratiklerinin güçlendirilmesi önerilmektedir.`;
+                riskBox.classList.remove('hidden');
+            } else {
+                riskBox.classList.add('hidden');
+            }
+
+            // Tanı Profili
+            let profileTitle = '';
+            let profileDesc = '';
+            let guidanceText = '';
+
+            if (homeworkDelegationScore >= 4 && aiCompetencyAvg < 3.0) {
+                profileTitle = 'Bilişsel Özerklik & Akademik Dürüstlük Desteği Gereken Profil';
+                profileDesc = 'Dijital araçlara ve yapay zekâya erişiminiz bulunmasına karşın, görevleri kendiniz üstlenip doğrulamak yerine doğrudan devretme eğiliminiz öne çıkmaktadır.';
+                guidanceText = 'Öğrencinin ödev ve görevleri doğrudan yapay zekâya yaptırma puanı yüksektir. Rehberlik ve branş öğretmenleri iş birliğiyle kaynak doğrulama, şeffaf YZ bildirimi ve süreç temelli ürün değerlendirmesi uygulanmalıdır.';
+            } else if (level1CompositePct < 52) {
+                profileTitle = 'Çok Düzeyli Kaynak ve Erişim Destek Öncelikli Profil';
+                profileDesc = 'Çalışma ortamı, ekonomik/kültürel kaynaklar veya ders/proje için kullanılabilir dijital olanaklardaki kısıtlar, potansiyelinizi somut çıktılara dönüştürmenizi sınırlandırmaktadır.';
+                guidanceText = 'Ev içi erişim ve çalışma koşulu kısıtlarının dengelenmesi için okul bilgisayar/atölye olanaklarına erişim, kütüphane/etüt desteği ve ücretsiz/kamusal eğitim kurumlarına yönlendirme planlanmalıdır.';
+            } else if (level1CompositePct >= 65 && outputCount <= 2) {
+                profileTitle = 'Yüksek Erişim & Sermaye – Somut Çıktı Dönüşümü Bekleyen Profil';
+                profileDesc = 'Dijital olanaklarınız ve kültürel/ekonomik kaynaklarınız güçlü; ancak mevcut kapasitenizi yarışma, yayın, portfolyo veya toplumsal proje gibi somut çıktılara dönüştürme düzeyiniz sınırlı kalmıştır.';
+                guidanceText = 'Ragnedda’nın dijital sermaye yaklaşımı çerçevesinde öğrencinin erişim ve kullanım olanakları henüz 3. düzey somut çıktılara dönüşmemiştir. Danışman öğretmen rehberliğinde TÜBİTAK, TEKNOFEST, hackathon veya eTwinning/proje başvurularına yönlendirilmelidir.';
+            } else if (activeInstitutions.length > 0 && level2Avg >= 3.8 && outputCount >= 4) {
+                profileTitle = 'Okul Dışı Destek Ağlarıyla Yükselen Üretken Dijital Lider';
+                profileDesc = 'Yönelimleriniz, yapay zekâ okuryazarlığınız ve okul dışı eğitim kurumlarından aldığınız destekle yüksek düzeyde somut akademik, sosyal ve kariyer çıktısı üretiyorsunuz.';
+                guidanceText = 'Öğrenci okul dışı destek ağlarını etkin biçimde somut çıktılara dönüştürmektedir. Okul içi akran paylaşımları, atölye mentorluğu ve ileri düzey proje başvurularında öncü rol üstlenmesi desteklenmelidir.';
+            } else if (level2Avg >= 3.8 && outputCount >= 4) {
+                profileTitle = 'Yüksek Dönüşümlü Üretken Dijital Lider';
+                profileDesc = 'Dijital ve yapay zekâ araçlarını bilişsel özerklik ve eleştirel sorgulama ilkeleriyle kullanıyor; kapasitenizi somut ürün, proje ve kariyer çıktılarına başarıyla dönüştürüyorsunuz.';
+                guidanceText = 'Öğrenci tüm boyutlarda dengeli ve yüksek dönüşüm profili göstermektedir. Ulusal/uluslararası proje, burs, staj ve mentorluk olanaklarıyla desteklenmesi önerilir.';
+            } else {
+                profileTitle = 'Çok Yönlü Gelişime Açık Dengeli Profil';
+                profileDesc = 'Dijital araçları çeşitli amaçlarla kullanıyorsunuz; hem eleştirel/üretken yeterliklerinizi derinleştirme hem de üretimlerinizden somut ve görünür çıktılar elde etme potansiyeliniz bulunuyor.';
+                guidanceText = 'Öğrencinin mevcut kullanım pratiklerinin portfolyo, proje başvurusu ve çevrim içi/kurumsal görünürlük sağlayan somut çıktılara dönüştürülmesi için aşamalı rehberlik sunulmalıdır.';
+            }
+
+            document.getElementById('resMetaBadge').textContent = `${grade} • ${schoolType} • Cinsiyet: ${gender}`;
+            document.getElementById('resProfileTitle').textContent = profileTitle;
+            document.getElementById('resProfileDesc').textContent = profileDesc;
+            document.getElementById('resOutputCount').textContent = outputCount;
+            document.getElementById('resBenefitAvg').textContent = `${totalSdfAvg.toFixed(2)} / 5.00`;
+            document.getElementById('outputsBadgeTotal').textContent = `${outputCount} / 7 Çıktı`;
+            document.getElementById('institutionalGuidanceText').textContent = guidanceText;
+
+            document.getElementById('contextSummaryLine').innerHTML = `
+                <div><strong>Ekonomik & Çalışma Bağlamı:</strong> ${econStatus} • ${studyCond}</div>
+                <div><strong>Dijital Olanaklar:</strong> Sahip olunan ${ownedCount}/${DIGITAL_ASSETS.length} • Ders/ödev/projede kullanılabilen ${usableCount}/${DIGITAL_ASSETS.length} (%${usableRatioPct})</div>
+                <div><strong>Okul Dışı Eğitim Kurumları:</strong> ${activeInstitutions.length > 0 ? activeInstitutions.join(', ') : 'Bildirilmedi (Yok)'}</div>
+            `;
+
+            // 1. Düzey Kartı
+            document.getElementById('level1Score').textContent = `%${level1CompositePct} (Kullanım: ${usableCount}/${DIGITAL_ASSETS.length})`;
+            document.getElementById('level1Bar').style.width = `${level1CompositePct}%`;
+            const l1Badge = document.getElementById('level1Badge');
+            if (level1CompositePct >= 70) {
+                l1Badge.textContent = 'Güçlü';
+                l1Badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+                document.getElementById('level1Text').textContent = `Ailenin kültürel sermayesi (${culturalCapitalAvg.toFixed(2)}/5) ve ders/projelerde kullanabildiğiniz olanaklar (${usableCount}/${DIGITAL_ASSETS.length}) güçlü bir temel sunuyor.`;
+            } else if (level1CompositePct >= 50) {
+                l1Badge.textContent = 'Kısmi';
+                l1Badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+                document.getElementById('level1Text').textContent = `Temel erişim ve aile kültürel sermayesi (${culturalCapitalAvg.toFixed(2)}/5) kısmen mevcut; cihaz, ek donanım veya çalışma koşulu açığı bulunabilir.`;
+            } else {
+                l1Badge.textContent = 'Destek Gerekli';
+                l1Badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+                document.getElementById('level1Text').textContent = 'Ders ve projeler için kullanılabilir dijital olanakların veya çalışma/kültürel kaynakların sınırlı olması 1. düzey açığı yaratmaktadır.';
+            }
+
+            // 2. Düzey Kartı
+            document.getElementById('level2Score').textContent = `${level2Avg.toFixed(2)} / 5.00`;
+            document.getElementById('level2Bar').style.width = `${Math.round((level2Avg / 5) * 100)}%`;
+            const l2Badge = document.getElementById('level2Badge');
+            const l2St = getStatusLabel(level2Avg);
+            l2Badge.textContent = l2St.text;
+            l2Badge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${l2St.cls}`;
+            document.getElementById('level2Text').textContent = `Yönelimler (${orientationsAvg.toFixed(2)}), üretken amaçlı kullanım (${productiveUsageAvg.toFixed(2)}) ve YZ okuryazarlığı (${aiCompetencyAvg.toFixed(2)}) ortalaması (8 araç kullanım ort.: ${toolFreqAvg.toFixed(2)}/5).`;
+
+            // 3. Düzey Kartı
+            document.getElementById('level3Score').textContent = `%${level3Index} (${outputCount}/7 Çıktı)`;
+            document.getElementById('level3Bar').style.width = `${level3Index}%`;
+            const l3Badge = document.getElementById('level3Badge');
+            if (level3Index >= 70) {
+                l3Badge.textContent = 'Yüksek Dönüşüm';
+                l3Badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+                document.getElementById('level3Text').textContent = `Akademik (${academicBenefitAvg.toFixed(2)}) ve sosyal/kariyer (${socialCareerBenefitAvg.toFixed(2)}) kazanımlarınız ile ${outputCount}/7 somut çıktınız yüksek dönüşüm gösteriyor.`;
+            } else if (level3Index >= 45) {
+                l3Badge.textContent = 'Kısmi Dönüşüm';
+                l3Badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+                document.getElementById('level3Text').textContent = `Bazı akademik/sosyal kazanımlar oluşmuş; ancak ${outputCount}/7 somut çıktı ile görünür proje, yarışma veya kariyer sonuçları geliştirilebilir.`;
+            } else {
+                l3Badge.textContent = 'Çıktı Açığı';
+                l3Badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+                document.getElementById('level3Text').textContent = `Dijital kullanım henüz yeterli akademik/kariyer kazanımına veya somut çıktıya (${outputCount}/7) dönüşmemiştir.`;
+            }
+
+            // Boyut ve Alt Alan Puan Tablosu
+            const rows = [
+                { name: 'Ailenin Kültürel Sermayesi ve İklimi', val: culturalCapitalAvg },
+                { name: 'Ebeveynlerin Dijital Alışkanlıkları', val: parentHabitsAvg },
+                { name: 'Okulun Dijital ve Teknik Altyapısı', val: schoolInfraAvg },
+                { name: 'Okulun Dijital Kültürü ve İklimi', val: schoolCultureAvg },
+                { name: 'Dijital Yönelimler', val: orientationsAvg },
+                { name: 'Üretken Kullanım Amaçları (İlk 3 Madde)', val: productiveUsageAvg },
+                { name: 'Dijital Yeterlilik ve YZ Okuryazarlığı', val: aiCompetencyAvg },
+                { name: '8 Araç ve Platform Kullanım Sıklığı Ort.', val: toolFreqAvg },
+                { name: 'Somut Dijital Fayda – Akademik Kazanımlar', val: academicBenefitAvg },
+                { name: 'Somut Dijital Fayda – Sosyal ve Kariyer Kazanımları', val: socialCareerBenefitAvg }
+            ];
+
+            document.getElementById('subscalesTableBody').innerHTML = rows.map(r => {
+                const st = getStatusLabel(r.val);
+                return `
+                    <tr>
+                        <td class="py-2 pr-2 font-medium text-slate-800">${r.name}</td>
+                        <td class="py-2 px-2 text-right font-bold text-slate-900">${r.val.toFixed(2)} / 5.00</td>
+                        <td class="py-2 pl-2 text-right">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${st.cls}">${st.text}</span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Rapor İçi Somut Çıktılar Değerlendirme Metni ve Listesi
+            document.getElementById('reportOutputEvalText').textContent = outputsEval.summary;
+            document.getElementById('outputsChecklistSummary').innerHTML = CONCRETE_OUTPUT_ITEMS.map(item => {
+                const done = getRadioVal(item.id, '0') === '1';
+                return `
+                    <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl border ${done ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950' : 'bg-slate-50 border-slate-200/80 text-slate-600'} text-xs">
+                        <div class="flex items-start gap-2">
+                            <span class="font-bold ${done ? 'text-emerald-600' : 'text-slate-400'}">${done ? '✔' : '○'}</span>
+                            <span>${item.text}</span>
+                        </div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${done ? 'bg-emerald-200/80 text-emerald-900' : 'bg-slate-200/80 text-slate-700'}">
+                            ${done ? 'Evet' : 'Hayır'}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+
+            // Öğrenciye Özel Yol Haritası
+            const recs = [];
+            if (level1CompositePct < 60) {
+                recs.push({
+                    tag: '1. Düzey: Erişim & Çalışma Koşulu Desteği',
+                    cls: 'bg-rose-100 text-rose-800',
+                    title: 'Okul Altyapısı ve Okul Dışı Destek Kurumlarından Yararlanma',
+                    desc: 'Ders ve proje çalışmalarında ihtiyaç duyduğunuz cihaz, yazılım veya çalışma ortamını okul laboratuvarları, kütüphane/etüt saatleri ve BİLSEM, Bilim Merkezi, Deneyap veya çevrim içi eğitim programlarıyla destekleyin.'
+                });
+            }
+            if (hasRisk || aiCompetencyAvg < 3.6) {
+                recs.push({
+                    tag: '2. Düzey: Bilişsel Özerklik & YZ Okuryazarlığı',
+                    cls: 'bg-amber-100 text-amber-800',
+                    title: 'Eleştirel Doğrulama, Etkili İstem ve Akademik Dürüstlük',
+                    desc: 'Ödevleri doğrudan yapay zekâya yaptırmak yerine kendi düşüncenizi ve araştırmanızı merkeze alın; YZ çıktılarını güvenilir kaynaklardan doğrulayın, telif ve kaynak gösterme kurallarına uyun, YZ kullanımını şeffafça belirtin.'
+                });
+            }
+            if (outputCount <= 3) {
+                const nextHints = outputsEval.missing.slice(0, 2).map(m => m.stepHint).join(' ');
+                recs.push({
+                    tag: '3. Düzey: Somut Çıktıya Dönüşüm',
+                    cls: 'bg-indigo-100 text-indigo-800',
+                    title: 'Üretimi Görünür Çıktı, Yarışma ve Kariyer Fırsatına Taşıma',
+                    desc: nextHints || 'Ürettiğiniz özgün içerik, tasarım, kod veya prototipi çevrim içi yayımlayın, yarışmalara başvurun ve portfolyonuzu oluşturun.'
+                });
+            }
+            if (socialCareerBenefitAvg < 3.4) {
+                recs.push({
+                    tag: 'Sosyal & Kariyer Ağı',
+                    cls: 'bg-emerald-100 text-emerald-800',
+                    title: 'Proje İş Birlikleri, Mentorluk ve Toplumsal Katkı',
+                    desc: 'eTwinning, Erasmus+, hackathon, gençlik forumları ve toplumsal/çevresel projelere katılarak akranlarınız ve alanında yetkin kişilerle bağlantı kurun.'
+                });
+            }
+            if (recs.length === 0) {
+                recs.push({
+                    tag: 'İleri Düzey Dönüşüm',
+                    cls: 'bg-emerald-100 text-emerald-800',
+                    title: 'Sürdürülebilir Liderlik ve Yeni Fırsatların Değerlendirilmesi',
+                    desc: 'Yüksek yeterlik ve somut çıktı üretiminizi yeni prototipler, yayınlar, burs/staj/mentorluk fırsatları ve akran destek çalışmalarıyla sürdürebilirsiniz.'
+                });
+            }
+            document.getElementById('recommendationsContainer').innerHTML = recs.map(r => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/80">
+                    <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold mb-1 ${r.cls}">${r.tag}</span>
+                    <h4 class="text-xs sm:text-sm font-bold text-slate-900">${r.title}</h4>
+                    <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${r.desc}</p>
+                </div>
+            `).join('');
+
+            // Kuramsal Analiz Kartları
+            const theoCards = [
+                {
+                    badge: 'Bourdieu: Sermaye & Habitus',
+                    title: 'Kaynak, Kültürel İklim ve Eğilim Etkileşimi',
+                    body: `Aile kültürel sermayesi (${culturalCapitalAvg.toFixed(2)}/5) ve ebeveyn alışkanlıkları (${parentHabitsAvg.toFixed(2)}/5) ile öğrencinin dijital yönelimleri (${orientationsAvg.toFixed(2)}/5) birlikte değerlendirildiğinde; kaynak ve yönelimlerin birbirinden ayrı ancak somut faydaya giden yolda birlikte anlam kazandığı görülmektedir.`
+                },
+                {
+                    badge: 'Ragnedda & DiSTO: Somut Dönüşüm',
+                    title: 'Kullanım Sıklığından Somut Çıktıya Geçiş',
+                    body: `8 araç/platformun kullanım sıklığı ortalaması ${toolFreqAvg.toFixed(2)}/5 iken gerçekleşen somut çıktı sayısı ${outputCount}/7’dir. Proje raporundaki DiSTO ve dijital sermaye ayrımı uyarınca, kullanım sıklığı tek başına somut çıktı üretimiyle özdeş değildir; görünür ürün, yarışma, yayın, iş birliği veya kariyer fırsatına dönüşüm belirleyicidir.`
+                },
+                {
+                    badge: 'DigComp 3.0 & UNESCO YZ Çerçevesi',
+                    title: 'Bilişsel Özerklik ve Sorumlu Yapay Zekâ Kullanımı',
+                    body: `Dijital yeterlilik ve YZ okuryazarlığı ortalamanız ${aiCompetencyAvg.toFixed(2)}/5’tir. ${homeworkDelegationScore >= 3 ? 'Ödevleri doğrudan yaptırma eğiliminin yüksek olması bilişsel özerkliği sınırlandırma riski taşımaktadır.' : 'Araç seçimi, istem oluşturma, kaynak sorgulama ve şeffaf etik sorumluluk birlikte ele alındığında bilişsel özerklik korunabilmektedir.'}`
+                },
+                {
+                    badge: 'Okul Altyapısı, Kültür & Dış Destek',
+                    title: 'Kurumsal Ortam ve Okul Dışı Katkılar',
+                    body: `Okul altyapısı (${schoolInfraAvg.toFixed(2)}/5) ve okul dijital kültürü (${schoolCultureAvg.toFixed(2)}/5) ile ${activeInstitutions.length > 0 ? `yararlanılan okul dışı kurumlar (${activeInstitutions.join(', ')})` : 'okul dışı destek bulunmaması'} durumu, öğrencinin proje ve üretim fırsatlarına erişimini şekillendiren tamamlayıcı bağlamı oluşturmaktadır.`
+                }
+            ];
+
+            document.getElementById('theoreticalCardsContainer').innerHTML = theoCards.map(c => `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800 mb-1.5">${c.badge}</span>
+                    <h4 class="text-xs sm:text-sm font-bold text-slate-900 mb-1">${c.title}</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">${c.body}</p>
+                </div>
+            `).join('');
+
+            // Açık Uçlu Gelecek Değerlendirmesi
+            const qualNote = document.getElementById('qualitativeNote').value.trim();
+            const qualBox = document.getElementById('qualitativeReportBox');
+            if (qualNote) {
+                document.getElementById('qualitativeReportText').textContent = `"${qualNote}"`;
+                qualBox.classList.remove('hidden');
+            } else {
+                qualBox.classList.add('hidden');
+            }
+
+            // Ekran Geçişi
+            document.getElementById('surveyContainer').classList.add('hidden');
+            document.getElementById('resultsContainer').classList.remove('hidden');
+            switchResultTab(1);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function printReport() {
+            window.print();
+        }
+
+        function backToForm() {
+            document.getElementById('resultsContainer').classList.add('hidden');
+            document.getElementById('surveyContainer').classList.remove('hidden');
+            updateLiveOutputsEvaluation();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetApplication() {
+            document.getElementById('needsForm').reset();
+            document.getElementById('sampleProfileSelect').value = '';
+            document.getElementById('resultsContainer').classList.add('hidden');
+            document.getElementById('surveyContainer').classList.remove('hidden');
+            setRadio('gender', 'K');
+            setRadio('grade', '11. Sınıf');
+            updateLiveOutputsEvaluation();
+            goToStep(1);
+            showToast('Tüm yanıtlar bellekten temizlendi.');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastBanner');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        window.onload = function() {
+            initForm();
+        };
+    </script>
+</body>
+</html>
